@@ -178,6 +178,11 @@ run = 'move-node-to-workspace 3'
     alt-minus = 'resize smart -50'
     alt-equal = 'resize smart +50'
 
+    # alt-1 is taken by workspace 1 below, so macOS's own option-1 shortcut for ¡ never fires.
+    # This posts a keypress that carries ¡ itself (U+00A1) with no modifiers, which no hotkey matches.
+    # To add another character, copy this line with a new key and code point, e.g. 0xBF for ¿.
+    cmd-alt-1 = "exec-and-forget osascript -l JavaScript -e 'ObjC.import(\"CoreGraphics\"); const c = Ref(\"unsigned short\"); c[0] = 0xA1; for (const down of [true, false]) { const e = $.CGEventCreateKeyboardEvent(null, 0, down); $.CGEventSetFlags(e, 0); $.CGEventKeyboardSetUnicodeString(e, 1, c); $.CGEventPost(1, e); }'"
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-1 = 'workspace 1'
     alt-2 = 'workspace 2'
